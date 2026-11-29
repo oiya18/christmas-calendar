@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff8f7">
-<meta name="description" content="A shared Christmas scrapbook made with love.">
-<title>December To Remember with BB ♡</title>
+<meta name="description" content="Christmas scrapbook for me and u hehe">
+<title>December To Remember with BB ♡ (yayayayayay hehe)</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
@@ -33,13 +33,13 @@ h1{color:var(--dark);font:600 clamp(2.25rem,7vw,4.1rem)/1.08 "Playfair Display",
       <div class="field"><label for="authPassword">PASSWORD</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters" required></div>
       <div class="auth-actions"><button class="primary-button" id="signInButton" type="button">Sign in</button><button class="secondary-button" id="signUpButton" type="button">Create account</button></div>
       <p class="status" id="authStatus" role="status" aria-live="polite"></p>
-      <p class="muted-small">You each need your own account. Only approved calendar members can see the photos and notes.</p>
+      <p class="muted-small">Just for us la</p>
     </div>
     <div class="footer">made with love, just for BB</div>
   </section>
 
   <section id="pendingScreen" class="screen" aria-label="Membership approval pending">
-    <header class="hero"><div class="eyebrow">almost there</div><h1>One little step ♡</h1></header>
+    <header class="hero"><div class="eyebrow">almost there</div><h1>yaya ♡</h1></header>
     <div class="pending-card">
       <h2 class="auth-title">Your account is ready</h2>
       <p class="pending-note">You're signed in, but this account hasn't been added to the private calendar yet. First, both of you should create accounts. Then add both user IDs to <code>calendar_members</code> in the Supabase SQL Editor using the setup guide.</p>
@@ -54,7 +54,7 @@ h1{color:var(--dark);font:600 clamp(2.25rem,7vw,4.1rem)/1.08 "Playfair Display",
     <div class="topbar"><span class="signed-label" id="signedInAs"></span><button class="pill-button" id="signOutButton" type="button">Sign out</button></div>
     <section id="calendarScreen" class="screen active" aria-label="Advent calendar">
       <header class="hero"><div class="eyebrow">a little something for you</div><h1>December To Remember<br>with BB <span class="heart">♡</span></h1><p class="subtitle">24 little days, 24 little memories — made together.</p>
-        <div class="progress"><div class="progress-label"><span>Our little collection</span><span id="progressText">0 / 24 memories started</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+        <div class="progress"><div class="progress-label"><span>Our memories</span><span id="progressText">0 / 24 memories started</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
       </header>
       <div class="calendar" id="calendarGrid"></div><p class="hint">All 24 days are open whenever you are. Add photos and little captions as you make memories together. ♡<br>Your shared December scrapbook.</p><div class="footer">made with love, just for BB</div>
     </section>
@@ -62,7 +62,7 @@ h1{color:var(--dark);font:600 clamp(2.25rem,7vw,4.1rem)/1.08 "Playfair Display",
     <section id="dayScreen" class="screen" aria-label="Daily memory">
       <button class="action-button" id="backButton" type="button">← Back to the calendar</button>
       <article class="letter">
-        <header class="letter-head"><div class="day-label" id="dayLabel">December 1 · a little memory</div><h2 id="dayHeading">A little hello ♡</h2></header>
+        <header class="letter-head"><div class="day-label" id="dayLabel">December 1 · a little memory</div><h2 id="dayHeading">A little halooo ♡</h2></header>
         <div class="photo-gallery" id="photoGallery"></div>
         <div class="photo-actions"><label class="action-button" for="photoUpload" id="uploadLabel">＋ Add our photo(s)</label><input class="file-input" id="photoUpload" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple></div>
         <p class="upload-note">Photos you add here are shared with both accounts and saved privately.</p>
@@ -102,30 +102,30 @@ const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
 
 /* Starter wording. Edit these defaults here, or edit a date inside the signed-in website. */
 const DEFAULT_DAYS = [
- {title:"A little hello ♡",message:"Hi BB! Welcome to our little Christmas countdown. I thought it would be fun to make a new memory together every day. Let's fill these little frames with moments we want to remember. ♡"},
- {title:"One of my favorite memories",message:"One memory I keep coming back to is...\n\nI love it because..."},
- {title:"A few things I love about you",message:"I love the way you...\n\nI appreciate how you...\n\nAnd I hope you know that..."},
- {title:"A picture worth keeping",message:"This picture makes me happy because...\n\nI hope we make a million more memories like this."},
- {title:"A little thank-you",message:"Thank you for being someone I can...\n\nIt might seem like a little thing, but it means a lot to me."},
- {title:"Your best qualities",message:"Some things I admire about you:\n\n1. ...\n2. ...\n3. ..."},
- {title:"A song that reminds me of you",message:"Today's song reminds me of you because...\n\nListen to it here ♡"},
- {title:"Our funniest moment",message:"I still laugh when I think about...\n\nI don't think I'll ever get over it."},
- {title:"A date idea",message:"One thing I'd love for us to do together is...\n\nI think it would be so much fun because..."},
- {title:"A little encouragement",message:"Whatever today looks like, I hope you remember that I believe in you. You don't have to do everything perfectly. I'm always cheering you on. ♡"},
- {title:"A favorite photo of us",message:"I chose this photo because...\n\nI wish I could revisit this moment sometimes."},
- {title:"A tiny appreciation list",message:"Things you do that make my day:\n\n• ...\n• ...\n• ..."},
- {title:"Something you taught me",message:"You have taught me...\n\nI'm grateful that I get to learn and grow alongside you."},
- {title:"The little things",message:"Some of my favorite little things about spending time with you are...\n\nIt's the ordinary moments that I end up remembering most."},
- {title:"Our mini bucket list",message:"A few things I want us to do:\n\n1. ...\n2. ...\n3. ...\n\nLet's make these happen!"},
- {title:"A cozy reminder",message:"I hope you get a chance to rest today. You deserve peaceful moments, good things, and time to enjoy the little stuff. ♡"},
- {title:"A very official award",message:"I hereby award you the title of...\n\nThe award comes with unlimited bragging rights and absolutely no responsibilities."},
- {title:"A little throwback",message:"Remember when...\n\nI wish I could replay that day. It makes me so happy that we got to share it."},
- {title:"What I admire about you",message:"I admire the way you...\n\nI hope you see that quality in yourself, too."},
- {title:"A tiny promise",message:"I promise to keep cheering you on, laughing with you, and making more memories together. Here's to all the little adventures still ahead. ♡"},
- {title:"A tradition to start",message:"I'd love for us to make a tradition of...\n\nMaybe this can be the beginning of something we look forward to every year."},
- {title:"A note for any kind of day",message:"If today feels like a lot, take things one step at a time. You don't need to have everything figured out. I hope you give yourself the same kindness you give other people."},
- {title:"Almost Christmas!",message:"One more day until Christmas Eve! I hope this little calendar has made December feel a bit more special. Thank you for making these memories with me. ♡"},
- {title:"Merry Christmas, BB ♡",message:"Merry Christmas, BB!\n\nThank you for all the little moments, the laughs, and the memories we've made. I hope your day is full of warmth, happiness, and everything that makes you smile.\n\nI'm so grateful for you. Here's to making many more memories together. ♡"}
+ {title:"A little hello ♡",message:"Halooo BB! Welcome to our little Christmas countdown. I thought it would be fun to make a new memory together every day. Heh let's try to get one pic each day. ♡"},
+ {title:"One of my favorite memories",message:"wahhh day 1 la"},
+ {title:"A few things I love about you",message:"hehe day two"},
+ {title:"A picture worth keeping",message:"dayyyyy 3 i loveeee you"},
+ {title:"A little thank-you",message:"wo ai niiiiii"},
+ {title:"Your best qualities",message:"uhhhh oh sat day u send me a pic la"},
+ {title:"A song that reminds me of you",message:"miss me miss me?"},
+ {title:"Our funniest moment",message:"yayayayay back to pics again!"},
+ {title:"A date idea",message:"hehe how can u be sooooo cute and handsome laaaa"},
+ {title:"A little encouragement",message:"i support u all the way"},
+ {title:"A favorite photo of us",message:"day 10 laaaa"},
+ {title:"A tiny appreciation list",message:"hehe wo de tobb i loveeee youuuu"},
+ {title:"Something you taught me",message:"uhhh ohhh weekend again"},
+ {title:"The little things",message:"i miss u la :("},
+ {title:"Our mini bucket list",message:"heh back to pics again!"},
+ {title:"A cozy reminder",message:"ykyk bb..."},
+ {title:"A very official award",message:"u so cool and..."},
+ {title:"A little throwback",message:"I LOVE YOU hehe <3"},
+ {title:"What I admire about you",message:"last day b4 break :("},
+ {title:"A tiny promise",message:"waiyaaaa its break alr"},
+ {title:"A tradition to start",message:"hehe thank u for doing this with me la ♡"},
+ {title:"A note for any kind of day",message:"aiyaaaa its break la wat to do w/o u"},
+ {title:"Almost Christmas!",message:"second to last day wahhhh"},
+ {title:"Merry Christmas, BB ♡",message:"YAYAYAYAYAYAYAY WE DID IT!!! Merry Christmas my little tobb :D"}
 ];
 
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
